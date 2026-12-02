@@ -1,5 +1,7 @@
 # 📊 Observability & Alerting Stack
 
+[← Back to Area57 Homelab](https://github.com/Paul-Kurenkov/area57-homelab)
+
 Полный стек мониторинга и алертинга для домашней лаборатории **Area57**. Построен на базе Prometheus, Grafana, Node Exporter и SNMP Exporter. Включает кастомные скрипты для сбора метрик HAProxy и Keepalived, а также интеграцию с Telegram для уведомлений.
 
 ## 🏗️ Архитектура
@@ -41,5 +43,3 @@ graph TD
     G -->|Alerts| TG
     T -->|rsyslog TLS| B
     R -->|rsyslog TLS| B
-
-[← Back to Area57 Homelab](https://github.com/Paul-Kurenkov/area57-homelab)
