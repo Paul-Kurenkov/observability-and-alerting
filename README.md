@@ -18,17 +18,17 @@
 ```mermaid
 graph TD
     subgraph "Area57"
-        L[london<br>192.168.15.220]
-        B[berlin<br>192.168.15.221]
-        T[tokyo<br>192.168.15.222]
-        R[rome<br>192.168.15.223]
+        L[london 192.168.15.220]
+        B[berlin 192.168.15.221]
+        T[tokyo 192.168.15.222]
+        R[rome 192.168.15.223]
     end
 
     subgraph "Мониторинг"
-        P[Prometheus<br>london:9090]
-        G[Grafana<br>london:3000]
-        NE[Node Exporter<br>london:9100]
-        SE[SNMP Exporter<br>london:9116]
+        P[Prometheus london:9090]
+        G[Grafana london:3000]
+        NE[Node Exporter london:9100]
+        SE[SNMP Exporter london:9116]
         TG[Telegram Bot]
     end
 
