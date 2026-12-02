@@ -1,2 +1,43 @@
-# observability-and-alerting
-Prometheus, Grafana, SNMP Exporter, and custom metrics for monitoring Area57 homelab
+# 📊 Observability & Alerting Stack
+
+Полный стек мониторинга и алертинга для домашней лаборатории **Area57**. Построен на базе Prometheus, Grafana, Node Exporter и SNMP Exporter. Включает кастомные скрипты для сбора метрик HAProxy и Keepalived, а также интеграцию с Telegram для уведомлений.
+
+## 🏗️ Архитектура
+
+Стек развернут на узле **london** (`192.168.15.220`), который собирает метрики со всех остальных машин лаборатории.
+
+| Узел | IP-адрес | Роль в мониторинге |
+|------|----------|-------------------|
+| **london** | `192.168.15.220` | Prometheus, Grafana, Node Exporter, SNMP Exporter, HAProxy |
+| **berlin** | `192.168.15.221` | Rsyslog (TLS), SNMP daemon, Nginx |
+| **tokyo** | `192.168.15.222` | MariaDB Primary (метрики через Node Exporter) |
+| **rome** | `192.168.15.223` | MariaDB Replica (метрики через Node Exporter) |
+
+### Схема мониторинга
+
+```mermaid
+graph TD
+    subgraph "Area57"
+        L[london<br>192.168.15.220]
+        B[berlin<br>192.168.15.221]
+        T[tokyo<br>192.168.15.222]
+        R[rome<br>192.168.15.223]
+    end
+
+    subgraph "Мониторинг"
+        P[Prometheus<br>london:9090]
+        G[Grafana<br>london:3000]
+        NE[Node Exporter<br>london:9100]
+        SE[SNMP Exporter<br>london:9116]
+        TG[Telegram Bot]
+    end
+
+    B -->|SNMP v3| SE
+    L -->|Node Exporter| NE
+    P -->|Scrape| NE
+    P -->|Scrape| SE
+    P -->|Scrape| L
+    G -->|Query| P
+    G -->|Alerts| TG
+    T -->|rsyslog TLS| B
+    R -->|rsyslog TLS| B
