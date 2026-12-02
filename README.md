@@ -41,3 +41,5 @@ graph TD
     G -->|Alerts| TG
     T -->|rsyslog TLS| B
     R -->|rsyslog TLS| B
+
+[← Back to Area57 Homelab](https://github.com/Paul-Kurenkov/area57-homelab)
