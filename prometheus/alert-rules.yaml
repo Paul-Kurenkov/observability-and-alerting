@@ -1,0 +1,227 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: Alerts
+      folder: Alerts
+      interval: 10s
+      rules:
+        - uid: ag0zyh0u6gfeod
+          title: Haproxy - сайты недоступны
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: fg0erynsvrqwwa
+              model:
+                editorMode: code
+                expr: haproxy_server_up
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 10s
+          annotations:
+            description: "⚠️ Обнаружена проблема с доступностью сайта!\n\n\U0001F310 Сайт: {{ $labels.site }}\n\U0001F5A5 Сервер: {{ $labels.server }}\n\U0001F4E1 Проверка: HAProxy\n\U0001F5A5 IP сервера: {{ if eq $labels.server \"berlin\" }}192.168.15.221{{ else if eq $labels.server \"london\" }}192.168.15.220{{ else }}неизвестен{{ end }}\n\n⏰ Время события: {{ $labels.instance }}"
+            summary: "\U0001F6A8 HAProxy: сайт {{ $labels.site }} недоступен"
+          isPaused: false
+          notification_settings:
+            receiver: Telegram-HAProxy
+        - uid: YOUR_ID
+          title: vIP_changing
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_ID
+              model:
+                editorMode: code
+                exemplar: false
+                expr: area57_vip_owner_changed
+                format: time_series
+                instant: true
+                interval: ""
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_ID
+              model:
+                datasource:
+                    type: prometheus
+                    uid: YOUR_ID
+                editorMode: code
+                expr: keepalived_vip_state{vip="192.168.15.100"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: C
+            - refId: D
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_ID
+              model:
+                datasource:
+                    type: prometheus
+                    uid: YOUR_ID
+                editorMode: code
+                expr: area57_berlin_vip_present
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: D
+            - refId: E
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_ID
+              model:
+                datasource:
+                    type: prometheus
+                    uid: YOUR_ID
+                editorMode: code
+                expr: area57_berlin_snmp_up
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: E
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: threshold
+          noDataState: KeepLast
+          execErrState: Error
+          annotations:
+            description: |-
+                Состояние VIP: {{ $labels.vip }}
+                Текущий владелец: {{ $labels.owner }}
+                Причина: {{ $labels.reason }}
+                Значение метрики: {{ $values.A.Value }}
+            summary: 'VIP 192.168.15.100: переключение владельца на {{ $labels.owner }}'
+          isPaused: false
+          notification_settings:
+            receiver: vIP_changing
+    - orgId: 1
+      name: Windows cpu
+      folder: Windows alerts
+      interval: 10s
+      rules:
+        - uid: YOUR_ID
+          title: 80% CPU Windows
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_ID
+              model:
+                editorMode: code
+                expr: 100 - (avg by (instance) (rate(windows_cpu_time_total{job="windows",mode="idle"}[15s])) * 100)
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 80
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 30s
+          annotations:
+            description: "\U0001F5A5 Сервер: {{ $labels.instance }}\n\U0001F4CA Загрузка CPU: {{ $values.A.Value | printf \"%.1f\" }}%\n⚠️ Порог: 80%"
+            summary: "\U0001F534 Высокая загрузка CPU на Windows"
+          isPaused: false
+          notification_settings:
+            receiver: TelegramBot
