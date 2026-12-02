@@ -1,0 +1,22 @@
+auths:
+  astra_v3:
+    username: prometheus
+    security_level: authPriv
+    password: 'YOUR_PASSWORD'
+    auth_protocol: SHA
+    priv_protocol: AES
+    priv_password: 'YOUR_PASSWORD'
+    version: 3
+
+  public_v1:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 1
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
