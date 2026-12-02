@@ -1,0 +1,11 @@
+[Unit]
+Description=Update HAProxy metrics every 15 seconds
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=15s
+AccuracySec=1s
+Unit=haproxy-metrics.service
+
+[Install]
+WantedBy=timers.target
