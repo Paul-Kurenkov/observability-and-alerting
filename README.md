@@ -15,6 +15,28 @@
 | **tokyo** | `192.168.15.222` | MariaDB Primary (метрики через Node Exporter) |
 | **rome** | `192.168.15.223` | MariaDB Replica (метрики через Node Exporter) |
 
+## 📸 Демонстрация работы
+
+### Дашборд Grafana
+*Визуализация метрик CPU, RAM, сети и дисков для узла london.*
+<img src="docs/grafana-dashboard.png" width="100%" alt="Дашборд Grafana">
+
+### Уведомления в Telegram
+*Система автоматически оповещает об инцидентах и их восстановлении.*
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Сбой (Site1, Site2 недоступны)</b><br>
+      <img src="docs/telegram-alert.png" width="90%" alt="Алерт о сбое">
+    </td>
+    <td align="center" width="50%">
+      <b>Восстановление</b><br>
+      <img src="docs/telegram-resolved.png" width="90%" alt="Алерт о восстановлении">
+    </td>
+  </tr>
+</table>
+
 ### Схема мониторинга
 
 ```mermaid
